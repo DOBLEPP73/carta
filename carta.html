@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta privada</title>
+  <style>
+    :root{ --bg1:#ffefef; --bg2:#fff8e6; --card:#ffffff; --accent:#d6336c; --shadow: rgba(0,0,0,0.12); }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .page { width:100%; max-width:900px; position:relative; }
+    .card {
+      background:var(--card);
+      border-radius:16px;
+      padding:30px;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: filter 0.4s ease;
+    }
+    .blur {
+      filter: blur(10px);
+      pointer-events: none;
+      user-select: none;
+    }
+    h1{margin-top:0; color:#222}
+    .poema{
+      font-size:18px;
+      line-height:1.6;
+      color:#333;
+      white-space:pre-wrap;
+    }
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.45);
+      z-index:9999;
+      padding:20px;
+    }
+    .lockbox{
+      background: #fff;
+      padding:24px;
+      border-radius:12px;
+      width:100%;
+      max-width:420px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+      text-align:center;
+    }
+    .lockbox h2{margin:0 0 10px}
+    .lockbox p{margin:0 0 14px;color:#444}
+    .lockbox input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #ddd;
+      font-size:16px;
+      margin-bottom:12px;
+    }
+    .btn{
+      display:inline-block;
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .small{margin-top:10px; font-size:13px; color:#666}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card blur" id="content">
+      <h1>💌 Una invitación especial</h1>
+      <div class="poema">Mi niña,
+
+¿Deseas escaparte los días (10-11-12 de octubre) conmigo,
+a vivir aventuras y travesías súper desafiantes,
+en los cuales vamos a pasar momentos únicos y especiales?
+
+Se va a realizar en San Gil - Santander.
+
+Se te darán todos los viáticos
+y una dosis de amor personal 💕.</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="lock">
+    <div class="lockbox">
+      <h2>Acceso protegido</h2>
+      <p>Introduce la contraseña para leer la carta.</p>
+      <form id="form">
+        <input id="pw" type="password" placeholder="Contraseña" autocomplete="off" required />
+        <button class="btn" type="submit">Abrir carta</button>
+        <div class="small" id="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PASSWORD = "05012022"; // Contraseña definida
+
+    const lock = document.getElementById('lock');
+    const form = document.getElementById('form');
+    const pw = document.getElementById('pw');
+    const msg = document.getElementById('msg');
+    const content = document.getElementById('content');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const val = pw.value || "";
+      if(val === PASSWORD){
+        lock.style.display = 'none';
+        content.classList.remove("blur"); // Quita el difuminado
+        pw.value = "";
+      } else {
+        msg.textContent = "❌ Contraseña incorrecta. Intenta de nuevo.";
+        pw.value = "";
+        setTimeout(()=> msg.textContent = "", 2000);
+      }
+    });
+  </script>
+</body>
+</html>
